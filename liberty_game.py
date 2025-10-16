@@ -8,19 +8,26 @@ WIDTH, HEIGHT = 600, 400
 screen = pygame.display.set_mode((WIDTH, HEIGHT))
 pygame.display.set_caption("🗽 Catch the Stars for Liberty")
 
+# Load background (optional — if you want your old bg, add here)
+# bg = pygame.image.load("5570260e-230c-404b-aea2-abd968ec584b.jpg")
+# bg = pygame.transform.scale(bg, (WIDTH, HEIGHT))
+
 # Colors
 BLUE = (20, 20, 80)
 WHITE = (255, 255, 255)
 YELLOW = (255, 230, 100)
-GREEN = (50, 255, 100)
+
+# Load Statue of Liberty image
+statue_img = pygame.image.load("./liberty111/image.png")
+statue_img = pygame.transform.scale(statue_img, (60, 80))  # resize as needed
 
 # Statue (player)
-statue = pygame.Rect(WIDTH//2 - 25, HEIGHT - 50, 50, 50)
+statue = statue_img.get_rect(center=(WIDTH // 2, HEIGHT - 40))
 statue_speed = 6
 
 # Falling stars
 stars = []
-star_speed = 4
+star_speed = 0.2
 
 # Score
 score = 0
@@ -34,6 +41,7 @@ def new_star():
 # Main game loop
 while True:
     screen.fill(BLUE)
+    # screen.blit(bg, (0, 0))   # uncomment this line if using background image
 
     # Handle events
     for event in pygame.event.get():
@@ -63,9 +71,9 @@ while True:
             score -= 1
 
     # Draw everything
-    pygame.draw.rect(screen, GREEN, statue)  # Statue base
     for star in stars:
         pygame.draw.circle(screen, YELLOW, star.center, 10)
+    screen.blit(statue_img, statue)
 
     # Draw score
     text = font.render(f"Score: {score}", True, WHITE)
